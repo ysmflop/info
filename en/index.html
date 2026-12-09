@@ -4,24 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>yasumi</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/simple-icons-font@v13/font/simple-icons.min.css"
     />
     <style>
-      header img {
-        width: 100%;
-        max-height: 260px;
-        object-fit: cover;
-        border-radius: 10px;
+      :root {
+        color-scheme: light;
+        --mdst-color-fg: #4b5557;
+        --mdst-color-bg: #e5ded6;
+        --mdst-color-border: #c9c2a6;
+        --mdst-color-muted: #77736c;
+        --mdst-color-subtle: #f9f6ea;
+        --mdst-color-focus: #4ebdd5;
+        --mdst-color-danger: #d94f40;
+        --mdst-color-success: #548b68;
+        --mdst-radius: 0.8rem;
+        --mdst-border-width: 1px;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--mdst-color-bg);
+        color: var(--mdst-color-fg);
+      }
+
+      .container {
+        width: min(100% - 2rem, 54rem);
+        margin-inline: auto;
+        padding-block: clamp(1.5rem, 5vw, 3.5rem);
       }
 
       .profile {
         text-align: center;
+      }
+
+      .profile h3 {
+        margin-bottom: 0.5rem;
+        color: var(--mdst-color-fg);
+        letter-spacing: 0.02em;
+      }
+
+      .profile p {
+        color: var(--mdst-color-muted);
       }
 
       .language {
@@ -29,165 +55,123 @@
         font-size: 0.85rem;
       }
 
-      .sns-icons {
-        display: flex;
-        justify-content: center;
-        gap: 1.2rem;
-        margin: 1rem 0;
-      }
-
-      .sns-icons a {
-        font-size: 1.8rem;
-        color: inherit;
-      }
-
-      .sns-icons a:hover {
-        opacity: 0.6;
-      }
-
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 1rem;
-      }
-
-      .gallery img {
-        width: 100%;
-        aspect-ratio: 1/1;
-        object-fit: cover;
-        border-radius: 8px;
-      }
-
-      .gallery a:hover img {
-        opacity: 0.75;
-      }
-
-      small {
-        color: #4ebdd5;
-      }
-
-      :root {
-        --bg-color: #e5ded6;
-        --text-color: #4ebdd5;
-        --pico-background-color: #e5ded6;
-        --pico-card-background-color: #e5ded6;
-        --pico-muted-border-color: #c9c2a6;
-        --pico-color: #4ebdd5;
-      }
-
-      /* 全体 */
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-color);
-      }
-
-      /* リンク */
-
       a {
-        color: var(--text-color);
+        color: #329bb4;
         text-decoration: none;
+        text-underline-offset: 0.2em;
       }
 
       a:hover {
         color: #d94f40;
-      }
-      /* テーブル */
-      table {
-        background: #e5ded6;
+        text-decoration: underline;
       }
 
-      thead {
-        background: #e8e2c5;
+      .sns-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1.2rem;
+        margin: 1.25rem 0 2.5rem;
       }
-
-      tbody tr:nth-child(even) {
-        background: #f9f6ea;
-      }
-
-      /* ヘッダー */
-
-      header img {
-        width: 100%;
-        max-height: 260px;
-        object-fit: cover;
-        border-radius: 10px;
-      }
-
-      .profile h3 {
-        color: var(--main-color);
-      }
-
-      /* 言語切替 */
-
-      .language a {
-        font-size: 0.85rem;
-      }
-
-      /* SNS */
 
       .sns-icons a {
-        font-size: 1.8rem;
-        color: #4ebdd5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        border: 1px solid var(--mdst-color-border);
+        border-radius: 999px;
+        color: #329bb4;
+        font-size: 1.35rem;
+        transition: background-color 150ms ease, transform 150ms ease;
       }
 
       .sns-icons a:hover {
-        color: var(--main-color);
+        background: var(--mdst-color-subtle);
+        transform: translateY(-2px);
+        text-decoration: none;
       }
 
-      /* 見出し */
-
-      section H5 {
-        color: var(--text-color);
+      section {
+        margin-block: 2rem;
       }
 
-      /* 作品ギャラリー */
-
-      .gallery {
-        display: grid;
-
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-
-        gap: 1rem;
+      section h5 {
+        margin-bottom: 0.9rem;
+        color: var(--mdst-color-fg);
+        font-size: 1rem;
+        letter-spacing: 0.08em;
       }
 
-      .gallery img {
+      table {
         width: 100%;
-
-        aspect-ratio: 1/1;
-
-        object-fit: cover;
-
-        border-radius: 8px;
-
-        transition: 0.2s;
+        overflow: hidden;
+        border: 1px solid var(--mdst-color-border);
+        border-radius: var(--mdst-radius);
+        border-collapse: separate;
+        border-spacing: 0;
+        background: transparent;
       }
 
-      .gallery img:hover {
-        transform: translateY(-3px);
+      thead th {
+        background: #e8e2c5;
+        color: var(--mdst-color-fg);
       }
 
-      /* イベント */
+      th, td {
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--mdst-color-border);
+        text-align: left;
+      }
 
-      .event-box {
-        background: #e5ded6;
+      tbody tr:nth-child(even) {
+        background: var(--mdst-color-subtle);
+      }
 
-        padding: 1rem;
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
 
-        border-radius: 10px;
+      details {
+        margin-block: 0.6rem;
+        border: 1px solid var(--mdst-color-border);
+        border-radius: var(--mdst-radius);
+        background: rgb(249 246 234 / 55%);
+      }
+
+      summary {
+        color: #d94f40;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      details p {
+        margin-bottom: 0.25rem;
       }
 
       footer {
-        color: #80cb80;
+        margin-top: 3rem;
+        color: #548b68;
+        text-align: center;
       }
-      summary {
-        color: #fd6b5b;
-        font-weight: bold;
-        cursor: pointer;
+
+      footer hr {
+        border-color: var(--mdst-color-border);
+      }
+
+      footer small, small {
+        color: var(--mdst-color-muted);
+      }
+
+      @media (max-width: 520px) {
+        th, td {
+          padding: 0.6rem 0.45rem;
+          font-size: 0.88rem;
+        }
       }
     </style>
   </head>
-  <body>
+  <body class="mdst-ui">
     <main class="container">
       <div class="language">
         <a href="../index.html">日本語</a>&nbsp;|&nbsp;<strong>English</strong>
